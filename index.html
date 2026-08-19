@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohit Shinde — Product & Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#170F0C;
+    --bg-alt:#20140F;
+    --bg-card:#241811;
+    --text:#F3E9DD;
+    --text-dim:#C9B8A8;
+    --text-dim2:#8A7566;
+    --accent:#D8A85A;
+    --accent-2:#B9803A;
+    --accent-soft:rgba(216,168,90,0.12);
+    --border:rgba(243,233,221,0.12);
+    --display:'Fraunces', serif;
+    --body:'Inter', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+  html[data-theme="light"]{
+    --bg:#F6EEE2;
+    --bg-alt:#FBF4E9;
+    --bg-card:#FFFFFF;
+    --text:#241811;
+    --text-dim:#5B4A3B;
+    --text-dim2:#8A7566;
+    --accent:#B9803A;
+    --accent-2:#8C5F26;
+    --accent-soft:rgba(185,128,58,0.10);
+    --border:rgba(36,24,17,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.65;
+    overflow-x:hidden;
+    transition:background .4s ease, color .4s ease;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--accent);color:var(--bg);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 40px;}
+  section{position:relative;padding:130px 0;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--accent);
+    display:flex;align-items:center;gap:0;
+    margin-bottom:22px;
+  }
+  .eyebrow::before,.eyebrow::after{content:'|';margin:0 10px;color:var(--accent);opacity:.6;}
+  h2.title{
+    font-family:var(--display);font-weight:500;
+    font-size:clamp(30px,4.2vw,46px);letter-spacing:-0.01em;
+    color:var(--text);margin-bottom:18px;
+  }
+  h2.title em{font-style:italic;color:var(--accent);font-weight:400;}
+  .lede{color:var(--text-dim);font-size:17px;max-width:640px;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- Celestial layer: moon/sun + meteor shower ---------- */
+  .celestial-layer{
+    position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  }
+  .celestial-body{
+    position:absolute;width:64px;height:64px;
+    animation:riseAndOrbit 70s linear infinite;
+  }
+  @keyframes riseAndOrbit{
+    0%{left:-8%;top:88%;}
+    16%{left:14%;top:38%;}
+    34%{left:38%;top:9%;}
+    50%{left:62%;top:4%;}
+    68%{left:86%;top:26%;}
+    84%{left:104%;top:64%;}
+    100%{left:122%;top:96%;}
+  }
+  .celestial-face{
+    position:relative;width:100%;height:100%;
+    animation:celestialSpin 46s linear infinite;
+  }
+  @keyframes celestialSpin{to{transform:rotate(360deg);}}
+
+  .moon, .sun{
+    position:absolute;inset:0;border-radius:50%;
+    transition:opacity 1s ease, transform 1s ease;
+  }
+  .moon{
+    background:radial-gradient(circle at 35% 30%, #fdfbf6, #d9d3c6 58%, #aea791 100%);
+    box-shadow:0 0 26px 5px rgba(216,168,90,0.28), 0 0 56px 16px rgba(216,168,90,0.12);
+    opacity:1;transform:scale(1) rotate(0deg);
+  }
+  .crater{position:absolute;border-radius:50%;background:rgba(120,110,90,0.35);}
+  .crater-1{width:14px;height:14px;top:14px;left:16px;}
+  .crater-2{width:9px;height:9px;top:34px;left:38px;}
+  .crater-3{width:6px;height:6px;top:20px;left:42px;}
+
+  .sun{
+    background:radial-gradient(circle at 40% 35%, #fff6df, #ffcf7a 55%, #e8a33d 100%);
+    box-shadow:0 0 34px 8px rgba(232,163,61,0.5), 0 0 80px 26px rgba(232,163,61,0.22);
+    opacity:0;transform:scale(0.35) rotate(-160deg);
+  }
+  .ray{
+    position:absolute;top:50%;left:50%;width:2px;height:20px;
+    background:linear-gradient(rgba(232,163,61,0.75), transparent);
+    transform-origin:50% -14px;
+  }
+  .ray:nth-child(1){transform:translate(-50%,-50%) rotate(0deg);}
+  .ray:nth-child(2){transform:translate(-50%,-50%) rotate(45deg);}
+  .ray:nth-child(3){transform:translate(-50%,-50%) rotate(90deg);}
+  .ray:nth-child(4){transform:translate(-50%,-50%) rotate(135deg);}
+  .ray:nth-child(5){transform:translate(-50%,-50%) rotate(180deg);}
+  .ray:nth-child(6){transform:translate(-50%,-50%) rotate(225deg);}
+  .ray:nth-child(7){transform:translate(-50%,-50%) rotate(270deg);}
+  .ray:nth-child(8){transform:translate(-50%,-50%) rotate(315deg);}
+
+  html[data-theme="light"] .moon{opacity:0;transform:scale(0.35) rotate(160deg);}
+  html[data-theme="light"] .sun{opacity:1;transform:scale(1) rotate(0deg);}
+
+  .meteor-shower{position:absolute;inset:0;opacity:1;transition:opacity .8s ease;}
+  html[data-theme="light"] .meteor-shower{opacity:0;}
+  .meteor{
+    position:absolute;width:2px;height:100px;
+    background:linear-gradient(180deg, rgba(243,233,221,0.9), rgba(243,233,221,0));
+    transform:rotate(-38deg);
+    animation:meteorFall linear infinite;
+    opacity:0;
+  }
+  @keyframes meteorFall{
+    0%{opacity:0;transform:rotate(-38deg) translateY(-120px);}
+    8%{opacity:1;}
+    28%{opacity:0;transform:rotate(-38deg) translateY(340px);}
+    100%{opacity:0;transform:rotate(-38deg) translateY(340px);}
+  }
+  .meteor-1{top:6%;left:18%;animation-duration:7s;animation-delay:0.5s;}
+  .meteor-2{top:12%;left:52%;animation-duration:9s;animation-delay:3s;}
+  .meteor-3{top:4%;left:74%;animation-duration:6.5s;animation-delay:5.5s;}
+  .meteor-4{top:18%;left:34%;animation-duration:8s;animation-delay:8s;}
+  .meteor-5{top:2%;left:88%;animation-duration:7.5s;animation-delay:1.8s;}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    transition:background .4s ease, border-color .4s ease;
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .logo{
+    width:38px;height:38px;border:1px solid var(--accent);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--display);font-style:italic;font-size:16px;color:var(--accent);
+  }
+  .navlinks{display:flex;gap:34px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);}
+  .navlinks a{transition:color .25s;}
+  .navlinks a:hover,.navlinks a:focus-visible{color:var(--accent);outline:none;}
+  .navright{display:flex;align-items:center;gap:18px;}
+  .themetoggle{
+    width:38px;height:38px;border-radius:50%;border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background:transparent;color:var(--text);transition:border-color .25s,color .25s;
+  }
+  .themetoggle:hover,.themetoggle:focus-visible{border-color:var(--accent);color:var(--accent);outline:none;}
+  .themetoggle svg{width:17px;height:17px;}
+  .navcta{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.05em;
+    background:var(--accent);color:var(--bg);
+    padding:10px 20px;border-radius:100px;font-weight:500;
+    transition:transform .25s, opacity .25s;
+  }
+  .navcta:hover,.navcta:focus-visible{transform:translateY(-1px);opacity:.9;outline:none;}
+  .navtoggle{
+    display:none;width:38px;height:38px;border-radius:8px;border:1px solid var(--border);
+    background:transparent;color:var(--text);align-items:center;justify-content:center;cursor:pointer;
+    transition:border-color .25s,color .25s;
+  }
+  .navtoggle svg{width:18px;height:18px;}
+  .navtoggle:hover,.navtoggle:focus-visible{border-color:var(--accent);color:var(--accent);outline:none;}
+  .mobile-menu{
+    position:fixed;top:72px;left:0;right:0;z-index:99;
+    background:var(--bg);border-bottom:1px solid var(--border);
+    display:flex;flex-direction:column;padding:6px 24px 18px;
+    opacity:0;visibility:hidden;transform:translateY(-10px);
+    transition:opacity .25s ease, transform .25s ease, visibility .25s;
+  }
+  .mobile-menu.open{opacity:1;visibility:visible;transform:translateY(0);}
+  .mobile-menu a{
+    padding:15px 2px;border-bottom:1px solid var(--border);
+    font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);
+  }
+  .mobile-menu a:last-child{border-bottom:none;}
+  .mobile-menu a:hover,.mobile-menu a:focus-visible{color:var(--accent);outline:none;}
+  @media(max-width:860px){
+    .navtoggle{display:flex;}
+  }
+  @media(max-width:480px){
+    .navcta{display:none;}
+  }
+  @media(max-width:860px){.navlinks{display:none;}}
+
+  /* ---------- Hero ---------- */
+  .hero{padding-top:180px;padding-bottom:0;}
+  .hero-top{display:grid;grid-template-columns:1.3fr 0.7fr;gap:40px;align-items:start;}
+  @media(max-width:860px){.hero-top{grid-template-columns:1fr;}}
+  .hero h1{
+    font-family:var(--display);font-weight:500;
+    font-size:clamp(42px,6.4vw,76px);line-height:1.04;letter-spacing:-0.01em;
+    margin:20px 0 26px;
+  }
+  .hero h1 em{font-style:italic;color:var(--accent);font-weight:400;}
+  .hero .sub{color:var(--text-dim);font-size:18px;max-width:480px;margin-bottom:38px;}
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);font-size:13.5px;letter-spacing:.03em;
+    padding:16px 30px;border-radius:100px;display:inline-flex;align-items:center;gap:10px;
+    transition:transform .25s, box-shadow .25s, background .25s, border-color .25s;
+  }
+  .btn-primary{background:var(--accent);color:var(--bg);font-weight:500;}
+  .btn-primary:hover,.btn-primary:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px -12px var(--accent-2);outline:none;}
+  .btn-ghost{border:1px solid var(--border);color:var(--text);}
+  .btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--accent);color:var(--accent);outline:none;}
+
+  .stat-col{display:flex;flex-direction:column;gap:34px;padding-top:6px;align-items:flex-start;}
+  @media(max-width:860px){.stat-col{flex-direction:row;flex-wrap:wrap;gap:28px;padding-top:20px;}}
+  .stat-item{display:flex;flex-direction:column;gap:8px;}
+  .stat-icon{
+    width:52px;height:52px;border-radius:50%;border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:4px;
+  }
+  .stat-icon svg{width:22px;height:22px;}
+  .stat-item b{font-family:var(--display);font-size:34px;font-weight:500;color:var(--text);}
+  .stat-item span{font-family:var(--mono);font-size:12px;color:var(--text-dim2);text-transform:uppercase;letter-spacing:.06em;}
+
+  /* hero visual band — now the real photo */
+  .hero-band{
+    margin-top:80px;border-radius:24px;border:1px solid var(--border);
+    position:relative;overflow:hidden;
+    display:flex;align-items:flex-end;justify-content:center;
+    min-height:440px;padding:50px 60px;
+  }
+  .hero-photo{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center 28%;
+  }
+  .hero-band-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(15,10,7,0.05) 0%, rgba(15,10,7,0.45) 55%, rgba(15,10,7,0.88) 100%);
+  }
+  .hero-band .quote{
+    position:relative;z-index:2;text-align:center;max-width:620px;
+    font-family:var(--display);font-size:clamp(20px,2.4vw,28px);font-weight:400;
+    font-style:italic;color:#F3E9DD;line-height:1.5;
+  }
+  .floating-badges{position:absolute;inset:0;z-index:2;pointer-events:none;}
+  .fbadge{
+    position:absolute;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:9px 18px;border-radius:100px;color:#F3E9DD;
+    background:rgba(23,15,12,0.5);backdrop-filter:blur(8px);
+    border:1px solid rgba(243,233,221,0.25);
+    animation:floaty 6.5s ease-in-out infinite;
+  }
+  .fbadge-1{top:12%;left:6%;animation-delay:0s;}
+  .fbadge-2{top:20%;right:7%;animation-delay:1.6s;}
+  .fbadge-3{bottom:32%;left:9%;animation-delay:3.2s;}
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+
+  /* ---------- Marquee ticker ---------- */
+  .marquee{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0;background:var(--bg-alt);}
+  .marquee-track{display:flex;gap:26px;width:max-content;animation:marquee 26s linear infinite;font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--text-dim);white-space:nowrap;}
+  .marquee-track span{flex-shrink:0;text-transform:uppercase;}
+  .marquee-track span.dot{color:var(--accent);}
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- Ambient cursor glow ---------- */
+  #cursorGlow{
+    position:fixed;top:0;left:0;width:600px;height:600px;z-index:0;pointer-events:none;
+    background:radial-gradient(circle, var(--accent-soft), transparent 70%);
+    transform:translate(-300px,-300px);opacity:0;transition:opacity .6s ease;
+    will-change:transform;
+  }
+
+  .contact-row{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:30px;
+    margin-top:56px;padding-top:40px;border-top:1px solid var(--border);
+  }
+  .contact-block{display:flex;gap:16px;align-items:center;}
+  .contact-icon{
+    width:48px;height:48px;border-radius:50%;background:var(--bg-alt);border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;color:var(--accent);flex-shrink:0;
+  }
+  .contact-icon svg{width:19px;height:19px;}
+  .contact-block .label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim2);margin-bottom:4px;}
+  .contact-block .val{font-size:14.5px;color:var(--text);}
+  .contact-block .val a:hover,.contact-block .val a:focus-visible{color:var(--accent);}
+  .social-row{display:flex;gap:14px;}
+  .social-row a{
+    width:44px;height:44px;border-radius:50%;border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;color:var(--text);
+    transition:border-color .25s, color .25s;
+  }
+  .social-row a:hover,.social-row a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none;}
+  .social-row svg{width:17px;height:17px;}
+
+  /* ---------- Profile / About ---------- */
+  #profile .grid2{display:grid;grid-template-columns:0.85fr 1.15fr;gap:64px;align-items:start;margin-top:50px;}
+  @media(max-width:860px){#profile .grid2{grid-template-columns:1fr;}}
+  .about-panel{
+    aspect-ratio:4/5;border-radius:20px;border:1px solid var(--border);
+    position:relative;overflow:hidden;
+    transform-style:preserve-3d;transition:transform .3s ease;
+    will-change:transform;
+  }
+  .about-photo{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .about-panel:hover .about-photo{transform:scale(1.05);}
+  .about-panel-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(165deg, rgba(15,10,7,0.05), rgba(15,10,7,0.4));
+  }
+  .about-panel .ring{
+    position:absolute;top:20px;right:20px;width:70px;height:70px;
+    border:1px solid rgba(243,233,221,0.5);border-radius:50%;z-index:2;
+  }
+  .about-panel .corner-tag{
+    position:absolute;bottom:20px;left:20px;z-index:2;
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:#F3E9DD;background:rgba(23,15,12,0.5);backdrop-filter:blur(8px);
+    padding:8px 14px;border-radius:100px;border:1px solid rgba(243,233,221,0.2);
+  }
+  .about-text .lead{
+    font-family:var(--display);font-size:22px;font-weight:400;line-height:1.5;color:var(--text);
+    margin-bottom:22px;
+  }
+  .about-text p{color:var(--text-dim);font-size:15.5px;margin-bottom:16px;}
+  .award-list{list-style:none;margin-top:30px;padding-top:26px;border-top:1px solid var(--border);}
+  .award-list li{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;font-size:14.5px;color:var(--text-dim);}
+  .award-list .aicon{color:var(--accent);flex-shrink:0;margin-top:2px;}
+  .award-list .aicon svg{width:18px;height:18px;}
+  .award-list b{color:var(--text);font-weight:500;}
+
+  /* ---------- Trajectory ---------- */
+  .timeline{position:relative;padding-left:44px;margin-top:60px;}
+  .timeline::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:1px;background:var(--border);}
+  .tnode{position:relative;padding-bottom:56px;}
+  .tnode:last-child{padding-bottom:0;}
+  .tnode::before{
+    content:'';position:absolute;left:-44px;top:4px;width:17px;height:17px;border-radius:50%;
+    background:var(--bg);border:1px solid var(--accent);
+  }
+  .tnode::after{
+    content:'';position:absolute;left:-39px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent);
+  }
+  .tnode .role{font-family:var(--display);font-size:21px;font-weight:500;color:var(--text);}
+  .tnode .org{font-family:var(--mono);font-size:12.5px;color:var(--accent);margin:5px 0 2px;text-transform:uppercase;letter-spacing:.05em;}
+  .tnode .dates{font-family:var(--mono);font-size:12px;color:var(--text-dim2);margin-bottom:16px;display:block;}
+  .tnode ul{list-style:none;color:var(--text-dim);font-size:15px;max-width:660px;}
+  .tnode li{position:relative;padding-left:18px;margin-bottom:9px;}
+  .tnode li::before{content:'—';position:absolute;left:0;color:var(--text-dim2);}
+
+  /* ---------- Projects ---------- */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:50px;}
+  @media(max-width:760px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:34px;
+    transition:transform .3s, border-color .3s;
+  }
+  .proj-card:hover{transform:translateY(-4px);border-color:var(--accent);}
+  .proj-tag{font-family:var(--mono);font-size:11.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;}
+  .proj-card h3{font-family:var(--display);font-size:26px;font-weight:500;margin:14px 0 6px;}
+  .proj-card .role{font-size:12.5px;color:var(--text-dim2);margin-bottom:18px;font-family:var(--mono);}
+  .proj-card ul{list-style:none;color:var(--text-dim);font-size:14.5px;}
+  .proj-card li{position:relative;padding-left:16px;margin-bottom:9px;}
+  .proj-card li::before{content:'▸';position:absolute;left:0;color:var(--accent);}
+  .proj-link{
+    position:relative;
+    display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:13px;color:var(--accent);
+    margin-top:22px;padding-top:18px;border-top:1px solid var(--border);transition:gap .25s, opacity .25s;
+  }
+  .proj-link:hover,.proj-link:focus-visible{gap:10px;opacity:.8;outline:none;}
+
+  .link-preview{
+    position:absolute;bottom:100%;left:0;transform:translateY(8px);
+    width:220px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+    padding:8px;box-shadow:0 20px 44px -14px rgba(0,0,0,0.55);
+    opacity:0;visibility:hidden;z-index:30;
+    transition:opacity .22s ease, transform .22s ease;
+  }
+  .proj-link:hover .link-preview,.proj-link:focus-visible .link-preview{
+    opacity:1;visibility:visible;transform:translateY(0);
+  }
+  .link-preview img{
+    width:100%;display:block;border-radius:8px;aspect-ratio:16/10;object-fit:cover;
+    background:var(--bg-alt);cursor:zoom-in;
+  }
+  .link-preview .hint{
+    display:block;text-align:center;font-family:var(--mono);font-size:9.5px;color:var(--text-dim2);
+    margin-top:6px;text-transform:uppercase;letter-spacing:.06em;
+  }
+
+  .case-study-block{margin-top:110px;padding-top:90px;border-top:1px solid var(--border);}
+
+  /* ---------- Case study (video) ---------- */
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:50px;}
+  @media(max-width:860px){.case-grid{grid-template-columns:1fr;}}
+  .case-video{
+    position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--border);
+    background:var(--bg-card);
+  }
+  .case-video video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000;}
+  .case-text .lead{
+    font-family:var(--display);font-size:21px;font-weight:400;line-height:1.5;color:var(--text);margin-bottom:20px;
+  }
+  .case-text p{color:var(--text-dim);font-size:15px;margin-bottom:14px;}
+  .case-features{list-style:none;margin:24px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .case-features li{
+    font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;color:var(--text);
+    background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:12px 14px;
+  }
+  .case-example{
+    border-left:2px solid var(--accent);padding:14px 20px;margin:22px 0;
+    background:var(--accent-soft);border-radius:0 10px 10px 0;
+    font-size:14.5px;color:var(--text-dim);
+  }
+  .case-example b{color:var(--text);}
+  .case-close{font-family:var(--display);font-style:italic;font-size:17px;color:var(--accent);margin-top:22px;}
+
+  /* ---------- Catalogue gallery (Titan x Mercedes) ---------- */
+  .catalogue-grid{margin-top:50px;display:grid;grid-template-columns:1fr;gap:22px;}
+  .catalogue-img{
+    border-radius:16px;overflow:hidden;border:1px solid var(--border);
+    background:var(--bg-card);
+  }
+  .catalogue-img img{width:100%;display:block;}
+  .catalogue-cap{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--text-dim2);margin-top:10px;
+  }
+  .case-close2{font-family:var(--display);font-style:italic;font-size:18px;color:var(--accent);margin-top:34px;max-width:760px;}
+
+  /* ---------- Skills ---------- */
+  .skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:34px;margin-top:48px;}
+  @media(max-width:760px){.skill-groups{grid-template-columns:1fr;}}
+  .skill-group h4{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--text-dim2);margin-bottom:16px;}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;}
+  .tag{
+    font-size:13.5px;padding:9px 16px;border-radius:8px;
+    background:var(--bg-card);border:1px solid var(--border);color:var(--text);
+  }
+
+  /* ---------- Education / Certs ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:70px;}
+  @media(max-width:760px){.split{grid-template-columns:1fr;gap:48px;}}
+  .edu-item{border-left:1px solid var(--border);padding-left:22px;margin-bottom:28px;}
+  .edu-item .deg{font-weight:500;font-family:var(--display);font-size:17px;}
+  .edu-item .sch{color:var(--text-dim);font-size:14px;margin:3px 0;}
+  .edu-item .yr{font-family:var(--mono);font-size:11.5px;color:var(--accent);}
+  .cert-list{list-style:none;}
+  .cert-list li{
+    padding:15px 0;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:flex-start;font-size:14.5px;color:var(--text-dim);
+  }
+  .cert-list .aicon{color:var(--accent);margin-top:2px;flex-shrink:0;}
+  .cert-list .aicon svg{width:17px;height:17px;}
+  .cert-list b{color:var(--text);font-weight:500;display:block;}
+  .cert-list span{font-family:var(--mono);font-size:12px;color:var(--text-dim2);}
+  .cert-list li[data-img]{cursor:pointer;transition:background .25s ease;border-radius:8px;padding-left:6px;margin-left:-6px;}
+  .cert-list li[data-img]:hover,.cert-list li[data-img]:focus-visible{background:var(--bg-card);outline:none;}
+  .cert-proof-hint{
+    margin-left:auto;flex-shrink:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--accent);opacity:0;transition:opacity .25s ease;align-self:center;
+  }
+  .cert-list li[data-img]:hover .cert-proof-hint,.cert-list li[data-img]:focus-visible .cert-proof-hint{opacity:1;}
+
+  .cert-preview{
+    position:absolute;bottom:100%;left:16px;transform:translateY(8px);
+    width:190px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+    padding:8px;box-shadow:0 20px 44px -14px rgba(0,0,0,0.55);
+    opacity:0;visibility:hidden;pointer-events:none;z-index:30;
+    transition:opacity .22s ease, transform .22s ease;
+  }
+  .cert-list li[data-img]:hover .cert-preview,.cert-list li[data-img]:focus-visible .cert-preview{
+    opacity:1;visibility:visible;transform:translateY(0);
+  }
+  .cert-preview img{width:100%;display:block;border-radius:8px;aspect-ratio:4/3;object-fit:cover;background:var(--bg-alt);}
+  .cert-preview .hint{font-family:var(--mono);font-size:9.5px;color:var(--text-dim2);text-align:center;margin-top:6px;text-transform:uppercase;letter-spacing:.06em;}
+  .cert-preview::after{
+    content:'';position:absolute;top:100%;left:24px;width:10px;height:10px;
+    background:var(--bg-card);border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+    transform:translateY(-50%) rotate(45deg);
+  }
+  .img-missing{display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--mono);
+    font-size:9.5px;color:var(--text-dim2);padding:8px;line-height:1.4;background:var(--bg-alt);
+    aspect-ratio:4/3;border-radius:8px;}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+    background:rgba(8,5,3,0.88);opacity:0;visibility:hidden;transition:opacity .3s ease;padding:40px;
+  }
+  .lightbox.open{opacity:1;visibility:visible;}
+  .lightbox img{max-width:min(90vw,640px);max-height:82vh;border-radius:12px;box-shadow:0 30px 70px -20px rgba(0,0,0,0.7);}
+  .lightbox-cap{position:absolute;bottom:28px;left:0;right:0;text-align:center;font-family:var(--mono);font-size:12.5px;color:#F3E9DD;letter-spacing:.04em;}
+  .lightbox-close{
+    position:absolute;top:24px;right:28px;width:42px;height:42px;border-radius:50%;
+    border:1px solid rgba(243,233,221,0.3);background:rgba(23,15,12,0.5);color:#F3E9DD;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;transition:border-color .2s;
+  }
+  .lightbox-close:hover,.lightbox-close:focus-visible{border-color:var(--accent);outline:none;}
+
+  /* ---------- Footer ---------- */
+  footer{padding:110px 0 60px;text-align:center;border-top:1px solid var(--border);}
+  footer h2{font-family:var(--display);font-weight:500;font-size:clamp(32px,5.4vw,56px);margin-bottom:26px;}
+  footer h2 em{font-style:italic;color:var(--accent);font-weight:400;}
+  footer .contacts{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;font-family:var(--mono);font-size:14px;color:var(--text-dim);margin-top:32px;}
+  footer .contacts a:hover,footer .contacts a:focus-visible{color:var(--accent);}
+  footer .fine{margin-top:60px;font-size:11.5px;color:var(--text-dim2);font-family:var(--mono);}
+
+  /* ---------- Connect With Me ---------- */
+  .connect-card{
+    background:var(--bg-card);border:1px solid var(--border);border-radius:20px;
+    padding:40px;max-width:600px;margin-top:44px;
+  }
+  .connect-label{
+    display:block;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--text-dim2);margin-bottom:8px;margin-top:22px;
+  }
+  .connect-label:first-child{margin-top:0;}
+  .connect-label span{text-transform:none;letter-spacing:0;font-size:11.5px;}
+  .connect-input,.connect-textarea{
+    width:100%;background:var(--bg-alt);border:1px solid var(--border);border-radius:10px;
+    padding:13px 15px;color:var(--text);font-family:var(--body);font-size:14.5px;
+    transition:border-color .2s ease;
+  }
+  .connect-input:focus,.connect-textarea:focus{outline:none;border-color:var(--accent);}
+  .connect-textarea{resize:vertical;line-height:1.65;}
+  .connect-note{margin-top:16px;font-family:var(--mono);font-size:11px;color:var(--text-dim2);line-height:1.7;}
+
+  /* ---------- Mobile refinements ---------- */
+  @media(max-width:760px){
+    .wrap{padding:0 22px;}
+    section{padding:80px 0;}
+    .hero{padding-top:150px;}
+    .hero-band{padding:34px 24px;min-height:320px;}
+    .hero-band .quote{font-size:17px;}
+    .fbadge{font-size:10px;padding:7px 13px;}
+    .fbadge-3{display:none;}
+    .contact-row{margin-top:36px;padding-top:26px;flex-direction:column;align-items:flex-start;}
+    .social-row{align-self:flex-start;}
+    .stat-item b{font-size:28px;}
+    .about-panel{aspect-ratio:1/1;}
+    .case-study-block{margin-top:64px;padding-top:56px;}
+    .catalogue-grid{gap:16px;}
+    .cert-preview,.link-preview{width:150px;left:50%;transform:translateX(-50%) translateY(8px);}
+    .cert-preview::after{left:50%;transform:translate(-50%,-50%) rotate(45deg);}
+    .proj-link:hover .link-preview,.proj-link:focus-visible .link-preview,
+    .cert-list li[data-img]:hover .cert-preview,.cert-list li[data-img]:focus-visible .cert-preview{
+      transform:translateX(-50%) translateY(0);
+    }
+    .lightbox{padding:20px;}
+    .lightbox-close{top:14px;right:16px;width:38px;height:38px;}
+    footer{padding:70px 0 44px;}
+    footer .fine{margin-top:40px;}
+    .marquee-track{font-size:11px;gap:18px;}
+    .cert-list li[data-img]{align-items:center;}
+    .cert-proof-hint{display:none;}
+  }
+  @media(max-width:420px){
+    .hero h1{font-size:clamp(34px,9vw,44px);}
+    .btn{padding:14px 22px;font-size:12.5px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="celestial-layer" aria-hidden="true">
+  <div class="celestial-body">
+    <div class="celestial-face">
+      <div class="moon">
+        <span class="crater crater-1"></span>
+        <span class="crater crater-2"></span>
+        <span class="crater crater-3"></span>
+      </div>
+      <div class="sun">
+        <span class="ray"></span><span class="ray"></span><span class="ray"></span><span class="ray"></span>
+        <span class="ray"></span><span class="ray"></span><span class="ray"></span><span class="ray"></span>
+      </div>
+    </div>
+  </div>
+  <div class="meteor-shower">
+    <span class="meteor meteor-1"></span>
+    <span class="meteor meteor-2"></span>
+    <span class="meteor meteor-3"></span>
+    <span class="meteor meteor-4"></span>
+    <span class="meteor meteor-5"></span>
+  </div>
+</div>
+
+<div id="cursorGlow"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">rs</div>
+    <div class="navlinks">
+      <a href="#profile">About</a>
+      <a href="#trajectory">Trajectory</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#connect">Contact</a>
+    </div>
+    <div class="navright">
+      <button class="themetoggle" id="themeToggle" aria-label="Toggle light and dark mode">
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="display:none"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.4 4.4l1.7 1.7M17.9 17.9l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.4 19.6l1.7-1.7M17.9 6.1l1.7-1.7"/></svg>
+      </button>
+      <a class="navcta" href="mailto:rohitshinde2016@gmail.com">Get in touch</a>
+      <button class="navtoggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <svg id="iconBurger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg id="iconClose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#profile">About</a>
+    <a href="#trajectory">Trajectory</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#connect">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">ROHIT SHINDE</div>
+        <h1>Product &amp; <em>Growth</em><br>Strategist</h1>
+        <p class="sub">Available for Product Management &amp; Marketing roles, worldwide.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#trajectory"><span>▸</span> View Trajectory</a>
+          <a class="btn btn-ghost" href="resume.pdf" download="Rohit_Shinde_Resume.pdf"><span>⬇</span> Download Resume</a>
+          <a class="btn btn-ghost" href="#connect">Contact Me</a>
+        </div>
+      </div>
+      <div class="stat-col">
+        <div class="stat-item">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+          <b>25+</b>
+          <span>Months in delivery</span>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 6.9L21 11l-6.6 2.1L12 20l-2.4-6.9L3 11l6.6-2.1z"/></svg></div>
+          <b>2</b>
+          <span>Products, 0→launch</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-band reveal">
+      <img class="hero-photo" src="hero-photo.jpg" alt="Rohit Shinde overlooking the Sahyadri hills at sunrise">
+      <div class="hero-band-overlay"></div>
+      <div class="floating-badges">
+        <span class="fbadge fbadge-1">Product</span>
+        <span class="fbadge fbadge-2">Growth</span>
+        <span class="fbadge fbadge-3">Data-Driven</span>
+      </div>
+      <p class="quote">"Translating business requirements into delivered digital solutions — and roadmaps into growth."</p>
+    </div>
+
+    <div class="contact-row reveal">
+      <div class="contact-block">
+        <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 2 .6 2.9a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.5 2.9.6a2 2 0 011.7 2.1z"/></svg></div>
+        <div>
+          <div class="label">Contact</div>
+          <div class="val"><a href="tel:+918459574922">+91 84595 74922</a> · <a href="mailto:rohitshinde2016@gmail.com">rohitshinde2016@gmail.com</a> · Mumbai</div>
+        </div>
+      </div>
+      <div class="social-row">
+        <a href="https://www.linkedin.com/in/rohit-shinde-1386a2200" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 11-4-.002 2 2 0 014 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.35V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.68-2.91V8.48z"/></svg></a>
+        <a href="https://github.com/ro-hytt" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.93.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg></a>
+        <a href="mailto:rohitshinde2016@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Product Strategy</span><span class="dot">•</span>
+    <span>Growth Marketing</span><span class="dot">•</span>
+    <span>Data-Driven Decisions</span><span class="dot">•</span>
+    <span>Agile Delivery</span><span class="dot">•</span>
+    <span>0 → 1 Execution</span><span class="dot">•</span>
+    <span>Product Strategy</span><span class="dot">•</span>
+    <span>Growth Marketing</span><span class="dot">•</span>
+    <span>Data-Driven Decisions</span><span class="dot">•</span>
+    <span>Agile Delivery</span><span class="dot">•</span>
+    <span>0 → 1 Execution</span><span class="dot">•</span>
+  </div>
+</div>
+
+<section id="profile">
+  <div class="wrap">
+    <div class="eyebrow reveal">ABOUT ME</div>
+    <div class="grid2">
+      <div class="about-panel reveal" id="aboutPanel">
+        <img class="about-photo" src="about-photo.jpg" alt="Rohit Shinde">
+        <div class="about-panel-overlay"></div>
+        <div class="ring"></div>
+        <span class="corner-tag">Rohit Shinde</span>
+      </div>
+      <div class="about-text">
+        <p class="lead reveal">My professional path bridges enterprise technology delivery and independent product founding — with a PGP in Marketing, and a Microsoft-certified AI Product Manager credential, now sharpening the go-to-market side.</p>
+        <p class="reveal">Two years inside enterprise delivery at TCS taught me how business requirements become working software, through Agile ceremonies, stakeholder alignment, and data-backed process improvement.</p>
+        <p class="reveal">Alongside that, I've taken two independent ventures — an NFT marketplace concept and a cryptocurrency token — from zero to launch, owning product, positioning, and go-to-market end to end.</p>
+        <ul class="award-list">
+          <li class="reveal"><span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.6 5.8L21 9l-4.8 4.1L17.5 21 12 17.6 6.5 21l1.3-7.9L3 9l6.4-1.2z"/></svg></span><span><b>Microsoft AI Product Manager</b> — Professional Certificate, Coursera / Microsoft, 2026</span></li>
+          <li class="reveal"><span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.6 5.8L21 9l-4.8 4.1L17.5 21 12 17.6 6.5 21l1.3-7.9L3 9l6.4-1.2z"/></svg></span><span><b>Star of the Month</b> — Tata Consultancy Services, 2025</span></li>
+          <li class="reveal"><span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.6 5.8L21 9l-4.8 4.1L17.5 21 12 17.6 6.5 21l1.3-7.9L3 9l6.4-1.2z"/></svg></span><span><b>Data Analyst Associate</b> — Databricks, 2026</span></li>
+          <li class="reveal"><span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.6 5.8L21 9l-4.8 4.1L17.5 21 12 17.6 6.5 21l1.3-7.9L3 9l6.4-1.2z"/></svg></span><span><b>Scrum Master, Agile Software Development, Power BI</b> — LinkedIn Learning, 2025</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trajectory">
+  <div class="wrap">
+    <div class="eyebrow reveal">TRAJECTORY</div>
+    <h2 class="title reveal">Where the <em>requirements</em> went</h2>
+    <p class="lede reveal">Each stop added a different lens — delivery, leadership, and 0-to-1 ownership.</p>
+
+    <div class="timeline">
+      <div class="tnode reveal">
+        <div class="role">Assistant Systems Engineer</div>
+        <div class="org">Tata Consultancy Services</div>
+        <span class="dates">Jan 2024 – Feb 2026</span>
+        <ul>
+          <li>Primary liaison between business and technical stakeholders for a pilot-stage solution built for a US-based client, translating requirements into delivery plans.</li>
+          <li>Analyzed operational data and project metrics to surface process improvements, contributing to measurable efficiency gains.</li>
+          <li>Drove Agile ceremonies — sprint planning, backlog refinement, retrospectives — to keep delivery on scope, quality, and time.</li>
+          <li>Authored documentation and status reporting that improved team-wide visibility and knowledge transfer.</li>
+        </ul>
+      </div>
+      <div class="tnode reveal">
+        <div class="role">Student Services Committee Member</div>
+        <div class="org">Jio Institute</div>
+        <span class="dates">Jun 2026 – Present</span>
+        <ul>
+          <li>Communication bridge between students and institute leadership, representing student concerns and recommendations.</li>
+          <li>Synthesizes stakeholder feedback into initiatives that improve student well-being and campus experience.</li>
+        </ul>
+      </div>
+      <div class="tnode reveal">
+        <div class="role">Summer Intern</div>
+        <div class="org">Tata Consultancy Services</div>
+        <span class="dates">Feb 2023 – Jul 2023</span>
+        <ul>
+          <li>Contributed to the BFSI CBO Competency Development project, building foundational knowledge of banking and financial services workflows.</li>
+          <li>Developed an understanding of business operations and competency frameworks via TCS's Academic Interface Program.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow reveal">FOUNDER PROJECTS</div>
+    <h2 class="title reveal">Zero to <em>one</em>, twice</h2>
+    <p class="lede reveal">Independent ventures where I owned product, positioning, and go-to-market end to end.</p>
+
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-tag">Web3 Product Concept</div>
+        <h3>EXLPXL</h3>
+        <div class="role">Founder · Oct – Nov 2021</div>
+        <ul>
+          <li>Identified a market opportunity in the emerging Web3 space and defined product vision, value proposition, and roadmap for a market-ready NFT product.</li>
+          <li>Ran iterative development and user outreach cycles to refine positioning and drive adoption.</li>
+          <li>Owned stakeholder and community communication across social channels to build early traction.</li>
+        </ul>
+        <a class="proj-link" href="https://opensea.io/ExlPxl" target="_blank" rel="noopener">
+          View on OpenSea →
+          <span class="link-preview">
+            <img src="proj-exlpxl.jpg" alt="EXLPXL preview" loading="lazy" data-label="EXLPXL — opensea.io/ExlPxl">
+            <span class="hint">Click image to enlarge</span>
+          </span>
+        </a>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-tag">Cryptocurrency Token Launch</div>
+        <h3>ROCOIN</h3>
+        <div class="role">Founder · Jan – Feb 2022</div>
+        <ul>
+          <li>Independently conceptualized, built, and launched a token on Binance Smart Chain — owning tokenomics through branding.</li>
+          <li>Designed onboarding workflows and go-to-market assets, including website and branding, for a functional digital-asset ecosystem.</li>
+          <li>Demonstrated 0-to-1 execution across product, technical, and marketing workstreams.</li>
+        </ul>
+        <a class="proj-link" href="https://ro-coin.github.io/" target="_blank" rel="noopener">
+          View project site →
+          <span class="link-preview">
+            <img src="proj-rocoin.jpg" alt="ROCOIN preview" loading="lazy" data-label="ROCOIN — ro-coin.github.io">
+            <span class="hint">Click image to enlarge</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div id="futureyou" class="case-study-block reveal">
+      <div class="eyebrow reveal">PRODUCT CASE STUDY</div>
+      <h2 class="title reveal">Future <em>You</em></h2>
+      <p class="lede reveal">An AI-powered financial simulation concept for UPI apps — concept film generated and narrated via Gemini.</p>
+
+      <div class="case-grid">
+        <div class="case-video reveal">
+          <video controls preload="metadata" poster="futureyou-poster.jpg">
+            <source src="futureyou-demo.mp4" type="video/mp4">
+            Your browser doesn't support embedded video. <a href="futureyou-demo.mp4">Download the video</a> instead.
+          </video>
+        </div>
+        <div class="case-text">
+          <p class="lead reveal">I was planning to upgrade my phone. Like most people, my first question was "Can I afford it?" — but that's probably the wrong question. The better one is: what will this decision cost me in the future?</p>
+          <p class="reveal">Will it delay a savings goal? Reduce an emergency fund? Impact long-term wealth? That thought led to <b style="color:var(--text)">Future You</b> — a concept for an AI-powered financial simulation feature integrated into UPI apps like PhonePe. Instead of only showing where your money went, it shows where your money could go.</p>
+          <p class="reveal">Before a purchase, a loan, or an investment increase, users could simulate the impact across:</p>
+          <ul class="case-features reveal">
+            <li>Financial Health Score</li>
+            <li>Emergency Fund</li>
+            <li>Future Goals</li>
+            <li>Long-Term Net Worth</li>
+          </ul>
+          <div class="case-example reveal">
+            A ₹1.2 lakh phone might look affordable today. But what if it delays a home-purchase goal by three months? <b>That's the insight Future You aims to surface.</b>
+          </div>
+          <p class="case-close reveal">The next evolution of fintech may not be helping people move money — it may be helping them make better decisions with it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="titanmercedes" class="case-study-block reveal">
+      <div class="eyebrow reveal">PRODUCT CASE STUDY</div>
+      <h2 class="title reveal">Titan <em>×</em> Mercedes-Benz</h2>
+      <p class="lede reveal">A concept collaboration catalogue — designed and generated via ChatGPT image tools — exploring what luxury-meets-mass-market watchmaking could look like for India.</p>
+
+      <div class="about-text" style="max-width:760px;margin-top:36px;">
+        <p class="reveal">A Titan web series binge turned into a mini case study: Titan transformed the Indian watch market not by copying luxury brands, but by making aspiration accessible. That connected to something else I'd been following — AP × Swatch's Royal Pop, and the broader luxury-meets-mass-market playbook: keep a brand's soul and storytelling, remove the financial heart attack, and suddenly people who could never buy the original get to participate in the story.</p>
+        <p class="reveal">That led to a question — what if Titan and Mercedes-Benz collaborated on a genuine watch collection, not another logo-slapped licensing deal? Mercedes-inspired turbine bezels, grille textures, and automotive engineering aesthetics, paired with Titan's craftsmanship, accessibility, and Indian design motifs. A watch for someone who admires Mercedes but isn't shopping for a ₹70 lakh car anytime soon.</p>
+        <p class="reveal">I built out the concept as a full collaboration catalogue — men's and women's collections, design-inspiration breakdowns, packaging, and brand story — to see whether the idea held together as a real product, not just a mood board.</p>
+      </div>
+
+      <div class="catalogue-grid">
+        <div class="catalogue-img reveal">
+          <img src="titan-mercedes-1.jpg" alt="Titan x Mercedes-Benz concept catalogue — collection overview, details, and packaging" loading="lazy">
+          <div class="catalogue-cap">Collection overview · 360° look · details that inspire · packaging</div>
+        </div>
+        <div class="catalogue-img reveal">
+          <img src="titan-mercedes-2.jpg" alt="Titan x Mercedes-Benz concept catalogue — design inspiration and story" loading="lazy">
+          <div class="catalogue-cap">Design inspiration · concept variants · unique details · brand story</div>
+        </div>
+      </div>
+
+      <p class="case-close2 reveal">Luxury today isn't always about ownership — it's about access. People don't just purchase products. They purchase identity fragments.</p>
+    </div>
+
+    <div id="hmev" class="case-study-block reveal">
+      <div class="eyebrow reveal">PRODUCT CASE STUDY</div>
+      <h2 class="title reveal">Hindustan Motors <em>Ambassador EV</em></h2>
+      <p class="lede reveal">What if Hindustan Motors relaunched the Ambassador as a retro-futuristic EV? A concept website exploring the product vision, GTM strategy, pricing, and positioning behind that idea.</p>
+
+      <div class="case-grid">
+        <div class="case-video reveal">
+          <video controls preload="metadata" poster="hm-poster.jpg">
+            <source src="hm-demo.mp4" type="video/mp4">
+            Your browser doesn't support embedded video. <a href="hm-demo.mp4">Download the video</a> instead.
+          </video>
+        </div>
+        <div class="case-text">
+          <p class="lead reveal">A screen-recorded walkthrough of a concept site built end to end — positioning the Ambassador's nostalgia as the emotional hook, with an EV powertrain and modern product experience as the reason to believe.</p>
+          <p class="reveal">The exercise covered the full product story: how to price it, who to launch it to first, how to position it against both legacy Ambassador loyalists and new-EV buyers, and what a go-to-market rollout could look like in India.</p>
+          <p class="reveal" style="font-style:italic;color:var(--text-dim2);">Definitely not a car designer. Definitely not an auto industry expert. Just a PM student having fun with product thinking and AI. 😄</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow reveal">SKILLS</div>
+    <h2 class="title reveal">The <em>toolkit</em></h2>
+
+    <div class="skill-groups">
+      <div class="skill-group reveal">
+        <h4>Product &amp; Strategy</h4>
+        <div class="tags">
+          <span class="tag">Product Strategy &amp; Roadmapping</span>
+          <span class="tag">Market Research &amp; Competitive Analysis</span>
+          <span class="tag">Go-to-Market Planning</span>
+          <span class="tag">UX/UI Fundamentals</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Delivery &amp; Collaboration</h4>
+        <div class="tags">
+          <span class="tag">Agile / Scrum</span>
+          <span class="tag">Stakeholder &amp; Cross-Functional Collaboration</span>
+          <span class="tag">JIRA</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Data</h4>
+        <div class="tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">Tableau</span>
+          <span class="tag">Data Analysis &amp; Visualization</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <h4>Other</h4>
+        <div class="tags">
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">English</span>
+          <span class="tag">Hindi</span>
+          <span class="tag">Marathi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow reveal">EDUCATION</div>
+      <h2 class="title reveal" style="font-size:28px;">Formal training</h2>
+      <div style="margin-top:36px;">
+        <div class="edu-item reveal">
+          <div class="deg">PGP in Management, Marketing</div>
+          <div class="sch">Jio Institute</div>
+          <div class="yr">2027 (Expected)</div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="deg">B.E., Computer Technology</div>
+          <div class="sch">Priyadarshini College of Engineering, Nagpur (RTMNU)</div>
+          <div class="yr">2023 · 7.70 CGPA</div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="deg">Class XII, Computer Science &amp; Engineering</div>
+          <div class="sch">J.B. College of Science, Wardha (MSBSHSE)</div>
+          <div class="yr">2019 · 76%</div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="deg">Class X</div>
+          <div class="sch">Kasturba Vidya Mandir, Sewagram (MSBSHSE)</div>
+          <div class="yr">2017 · 91.8%</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow reveal">CERTIFICATIONS &amp; AWARDS</div>
+      <h2 class="title reveal" style="font-size:28px;">Recognized</h2>
+      <ul class="cert-list" style="margin-top:36px;">
+        <li class="reveal" data-img="cert-msft-pm.jpg" data-label="Microsoft AI Product Manager — Coursera / Microsoft, 2026" tabindex="0" role="button" aria-label="View proof: Microsoft AI Product Manager certificate">
+          <span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.6 5.8L21 9l-4.8 4.1L17.5 21 12 17.6 6.5 21l1.3-7.9L3 9l6.4-1.2z"/></svg></span>
+          <div><b>Microsoft AI Product Manager</b><span>Professional Certificate, 5 courses · Coursera / Microsoft · 2026</span></div>
+          <span class="cert-proof-hint">View proof</span>
+          <div class="cert-preview"><img src="cert-msft-pm.jpg" alt="" loading="lazy"><div class="hint">Click to enlarge</div></div>
+        </li>
+        <li class="reveal" data-img="cert-databricks.jpg" data-label="Data Analyst Associate — Databricks, 2026" tabindex="0" role="button" aria-label="View proof: Data Analyst Associate certificate">
+          <span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.6 5.8L21 9l-4.8 4.1L17.5 21 12 17.6 6.5 21l1.3-7.9L3 9l6.4-1.2z"/></svg></span>
+          <div><b>Data Analyst Associate</b><span>Databricks · 2026</span></div>
+          <span class="cert-proof-hint">View proof</span>
+          <div class="cert-preview"><img src="cert-databricks.jpg" alt="" loading="lazy"><div class="hint">Click to enlarge</div></div>
+        </li>
+        <li class="reveal" data-img="cert-scrum-master.jpg" data-label="Scrum Master — LinkedIn Learning, 2025" tabindex="0" role="button" aria-label="View proof: Scrum Master certificate">
+          <span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.6 5.8L21 9l-4.8 4.1L17.5 21 12 17.6 6.5 21l1.3-7.9L3 9l6.4-1.2z"/></svg></span>
+          <div><b>Scrum Master</b><span>LinkedIn Learning · 2025</span></div>
+          <span class="cert-proof-hint">View proof</span>
+          <div class="cert-preview"><img src="cert-scrum-master.jpg" alt="" loading="lazy"><div class="hint">Click to enlarge</div></div>
+        </li>
+        <li class="reveal" data-img="cert-agile.jpg" data-label="Agile Software Development — LinkedIn Learning, 2025" tabindex="0" role="button" aria-label="View proof: Agile Software Development certificate">
+          <span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.6 5.8L21 9l-4.8 4.1L17.5 21 12 17.6 6.5 21l1.3-7.9L3 9l6.4-1.2z"/></svg></span>
+          <div><b>Agile Software Development</b><span>LinkedIn Learning · 2025</span></div>
+          <span class="cert-proof-hint">View proof</span>
+          <div class="cert-preview"><img src="cert-agile.jpg" alt="" loading="lazy"><div class="hint">Click to enlarge</div></div>
+        </li>
+        <li class="reveal" data-img="cert-powerbi.jpg" data-label="Power BI — LinkedIn Learning, 2025" tabindex="0" role="button" aria-label="View proof: Power BI certificate">
+          <span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.6 5.8L21 9l-4.8 4.1L17.5 21 12 17.6 6.5 21l1.3-7.9L3 9l6.4-1.2z"/></svg></span>
+          <div><b>Power BI</b><span>LinkedIn Learning · 2025</span></div>
+          <span class="cert-proof-hint">View proof</span>
+          <div class="cert-preview"><img src="cert-powerbi.jpg" alt="" loading="lazy"><div class="hint">Click to enlarge</div></div>
+        </li>
+        <li class="reveal" data-img="cert-star-of-month.jpg" data-label="Star of the Month — TCS, 2025" tabindex="0" role="button" aria-label="View proof: Star of the Month recognition">
+          <span class="aicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.6 5.8L21 9l-4.8 4.1L17.5 21 12 17.6 6.5 21l1.3-7.9L3 9l6.4-1.2z"/></svg></span>
+          <div><b>Star of the Month</b><span>TCS · 2025</span></div>
+          <span class="cert-proof-hint">View proof</span>
+          <div class="cert-preview"><img src="cert-star-of-month.jpg" alt="" loading="lazy"><div class="hint">Click to enlarge</div></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="wrap">
+    <div class="eyebrow reveal">CONNECT WITH ME</div>
+    <h2 class="title reveal">Say <em>hello</em></h2>
+    <p class="lede reveal">Write a quick note below — it opens in your own email app, addressed to me and ready to send. Nothing leaves this page on its own.</p>
+
+    <div class="connect-card reveal">
+      <label class="connect-label" for="connectEmail">Your email <span>(so I can reply to you)</span></label>
+      <input type="email" id="connectEmail" class="connect-input" placeholder="you@example.com" autocomplete="email">
+
+      <label class="connect-label" for="connectMsg">Your message</label>
+      <textarea id="connectMsg" class="connect-textarea" rows="5">Hey Rohit!
+
+I am ______, let's connect!</textarea>
+
+      <button class="btn btn-primary" id="connectSend" style="margin-top:20px;"><span>✉</span> Send via Email</button>
+      <p class="connect-note">This opens a pre-filled email to rohitshinde2016@gmail.com in your default mail app (Gmail, Outlook, Apple Mail, etc.) — you review and hit send from there.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow reveal" style="justify-content:center;">LET'S TALK</div>
+    <h2 class="reveal">Open to Product &amp; <em>Marketing</em> roles.</h2>
+    <a class="btn btn-primary reveal" href="mailto:rohitshinde2016@gmail.com">rohitshinde2016@gmail.com</a>
+    <div class="contacts reveal">
+      <a href="tel:+918459574922">+91 84595 74922</a>
+      <a href="https://www.linkedin.com/in/rohit-shinde-1386a2200" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/ro-hytt" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="fine">Rohit Shinde — built with intent, not a template.</div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">✕</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });
+  },{threshold:0.12, rootMargin:'0px 0px -60px 0px'});
+  items.forEach(el=>io.observe(el));
+
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const iconMoon = document.getElementById('iconMoon');
+  const iconSun = document.getElementById('iconSun');
+  function setTheme(theme){
+    root.setAttribute('data-theme', theme);
+    iconMoon.style.display = theme === 'light' ? 'none' : 'block';
+    iconSun.style.display = theme === 'light' ? 'block' : 'none';
+  }
+  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+  setTheme(prefersLight ? 'light' : 'dark');
+  toggle.addEventListener('click', ()=>{
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    setTheme(next);
+  });
+
+  // Mobile hamburger menu
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const iconBurger = document.getElementById('iconBurger');
+  const iconClose = document.getElementById('iconClose');
+  function setMenu(open){
+    mobileMenu.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    iconBurger.style.display = open ? 'none' : 'block';
+    iconClose.style.display = open ? 'block' : 'none';
+  }
+  navToggle.addEventListener('click', ()=> setMenu(!mobileMenu.classList.contains('open')));
+  mobileMenu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> setMenu(false)));
+  document.addEventListener('keydown', (e)=>{ if (e.key === 'Escape') setMenu(false); });
+
+  // Ambient cursor glow
+  const glow = document.getElementById('cursorGlow');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (glow && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+    let gx = 0, gy = 0, cx = 0, cy = 0;
+    window.addEventListener('mousemove', (e)=>{
+      gx = e.clientX; gy = e.clientY;
+      glow.style.opacity = '1';
+    });
+    function loop(){
+      cx += (gx - cx) * 0.08;
+      cy += (gy - cy) * 0.08;
+      glow.style.transform = `translate(${cx - 300}px, ${cy - 300}px)`;
+      requestAnimationFrame(loop);
+    }
+    loop();
+  }
+
+  // Subtle tilt on the about photo panel
+  const aboutPanel = document.getElementById('aboutPanel');
+  if (aboutPanel && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+    aboutPanel.addEventListener('mousemove', (e)=>{
+      const r = aboutPanel.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      aboutPanel.style.transform = `perspective(800px) rotateY(${px * 8}deg) rotateX(${-py * 8}deg)`;
+    });
+    aboutPanel.addEventListener('mouseleave', ()=>{
+      aboutPanel.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg)';
+    });
+  }
+
+  // Certificate proof lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCap = document.getElementById('lightboxCap');
+  const lightboxClose = document.getElementById('lightboxClose');
+  let lastFocused = null;
+
+  function openLightbox(src, label, triggerEl){
+    lightboxImg.src = src;
+    lightboxImg.alt = label || 'Certificate';
+    lightboxCap.textContent = label || '';
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    lastFocused = triggerEl || document.activeElement;
+    lightboxClose.focus();
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastFocused) lastFocused.focus();
+  }
+
+  document.querySelectorAll('.cert-list li[data-img]').forEach(li=>{
+    li.addEventListener('click', ()=> openLightbox(li.dataset.img, li.dataset.label, li));
+    li.addEventListener('keydown', (e)=>{
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(li.dataset.img, li.dataset.label, li);
+      }
+    });
+    const preview = li.querySelector('.cert-preview img');
+    if (preview) {
+      preview.addEventListener('error', ()=>{
+        preview.parentElement.innerHTML = '<div class="img-missing">Proof image not added yet</div>';
+      });
+    }
+  });
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e)=>{ if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e)=>{
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+
+  // Connect With Me — build a mailto link from the visitor's note
+  const connectSend = document.getElementById('connectSend');
+  if (connectSend) {
+    connectSend.addEventListener('click', ()=>{
+      const emailField = document.getElementById('connectEmail');
+      const msgField = document.getElementById('connectMsg');
+      const visitorEmail = emailField.value.trim();
+      let body = msgField.value;
+      if (visitorEmail) {
+        body += `\n\n— My email: ${visitorEmail}`;
+      }
+      const subject = "Let's Connect!";
+      const mailto = `mailto:rohitshinde2016@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+    });
+  }
+
+  // Project link hover-previews (EXLPXL, ROCOIN, etc.)
+  document.querySelectorAll('.link-preview img').forEach(img=>{
+    img.addEventListener('click', (e)=>{
+      e.preventDefault();
+      e.stopPropagation();
+      openLightbox(img.getAttribute('src'), img.dataset.label, img);
+    });
+    img.addEventListener('error', ()=>{
+      const wrap = img.parentElement;
+      const hint = wrap.querySelector('.hint');
+      wrap.innerHTML = '<div class="img-missing">Preview image not added yet</div>';
+      if (hint) wrap.appendChild(hint);
+    });
+  });
+</script>
+
+</body>
+</html>
